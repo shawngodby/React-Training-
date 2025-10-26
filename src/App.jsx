@@ -2,24 +2,31 @@ import "./App.css";
 import Todo from "./components/Todo.jsx";
 import Title from "./components/Title.jsx";
 import Modal from "./components/Modal.jsx";
+import Counter from "./components/Counter.jsx";
+import React, { useState } from "react";
 
 function App() {
+  return <Counter />;
+  const [showModal, setShowModal] = useState(false);
+
   return (
     <>
       <Title />
-      <div className="todo__wrapper">
-        <Todo
-          title="FinishFrontend Simplified"
-          paragraph="Code along with Frontend Simplified step by step."
+      <div>
+        <input
+          type="text"
+          onChange={(event) => {
+            console.log(event.target.value);
+          }}
         />
-        <Todo
-          title="Finish Interview Section"
-          paragraph="Finish every interview question in the next 6 weeks."
-        />
-        <Todo title="Land a $100k Job" paragraph="Apply to 100 jobs." />
+        <button onClick={() => setShowModal(true)}>Add todo</button>
       </div>
-      {/* <Modal title="Are you sure you want to delete?"/> */}
-      {/* <Modal title="Are you sure you want to add?"/> */}
+      <div className="todo__wrapper">
+        <Todo title="FinishFrontend Simplified" />
+        <Todo title="Finish Interview Section" />
+        <Todo title="Land a $100k Job" />
+      </div>
+      {showModal && <Modal title="Confirm Delete" />}
     </>
   );
 }
