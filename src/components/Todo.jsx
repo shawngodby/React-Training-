@@ -2,7 +2,7 @@ import "./Todo.css";
 
 function Todo({ title, paragraph }) {
   function deleteTodo() {
-    console.log('deletTodo()')
+    console.log("deleteTodo()");
   }
 
   return (
