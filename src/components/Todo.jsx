@@ -1,9 +1,15 @@
-function Todo() {
+import "./Todo.css";
+
+function Todo({ title, paragraph }) {
+  function deleteTodo() {
+    console.log('deletTodo()')
+  }
+
   return (
-    <div>
-      <h2>Finish Frontend Simplified</h2>
-      <span>Description</span>
-      <button>Delete</button>
+    <div className="todo">
+      <h2>{title}</h2>
+      <p>{paragraph}</p>
+      <button onClick={deleteTodo}>Delete</button>
     </div>
   );
 }
